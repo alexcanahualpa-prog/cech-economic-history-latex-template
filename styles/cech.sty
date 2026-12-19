@@ -1,0 +1,435 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{styles/cech}[2026/10/16 Plantilla Cuadernos de Historia Económica v5.4 - granate profundo, leiwen y colores solidos]
+
+% =============================================================================
+% PAQUETES
+% =============================================================================
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+  \RequirePackage{lmodern}
+\else
+  \RequirePackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setmainfont{Latin Modern Roman}
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}
+  \IfFileExists{spanish.ldf}{%
+    \RequirePackage[spanish,es-nodecimaldot,es-noquoting]{babel}%
+  }{%
+    \RequirePackage{babel}%
+  }
+\fi
+\RequirePackage{microtype}
+\RequirePackage[a4paper,margin=1.9cm,top=2.45cm,bottom=2.1cm]{geometry}
+\RequirePackage{amsmath,amssymb,mathtools,bm}
+\RequirePackage{booktabs,tabularx,array,multirow,longtable}
+\RequirePackage{graphicx}
+\RequirePackage{caption,subcaption}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning}
+\RequirePackage{xcolor}
+\RequirePackage{eso-pic}
+\RequirePackage{ragged2e}
+\RequirePackage[round,authoryear]{natbib}
+\RequirePackage{hyperref}
+
+% =============================================================================
+% IDENTIDAD VISUAL
+% =============================================================================
+% Paleta v5.4. Granate profundo mas saturado (#581A33), oro viejo (#BDA078), marfil (#F2ECE4).
+% Exclusivamente colores enteros, sin gradientes. Motivos leiwen en TikZ.
+\definecolor{cechjade}{HTML}{581A33}
+\definecolor{cechjadedeep}{HTML}{581A33}
+\definecolor{cechburgundylight}{HTML}{581A33}
+\definecolor{cechburgundymid}{HTML}{581A33}
+\definecolor{cechdark}{HTML}{241D21}
+\definecolor{cechgray}{HTML}{655C5E}
+\definecolor{cechlightgray}{HTML}{8D8485}
+\definecolor{cechline}{HTML}{CFC1B3}
+\definecolor{cechsage}{HTML}{BDA078}
+\definecolor{cechgoldlight}{HTML}{BDA078}
+\definecolor{cechgolddeep}{HTML}{BDA078}
+\definecolor{cechbox}{HTML}{F0E9E1}
+\definecolor{cechpaper}{HTML}{FFFFFF}
+\definecolor{cechivory}{HTML}{F2ECE4}
+\definecolor{cechcharcoal}{HTML}{241D21}
+\definecolor{cechback}{HTML}{581A33}
+\graphicspath{{assets/figures/}{assets/branding/}}
+\input{styles/ornamentos.tex} % Motivos ornamentales, definidos en TikZ
+
+% =============================================================================
+% METADATOS POR DEFECTO
+% =============================================================================
+\providecommand{\CECHInstitution}{Círculos de Estudios Chinos}
+\providecommand{\CECHSeriesLabel}{Cuadernos de Historia Económica}
+\providecommand{\CECHSeriesTagline}{Procesos, instituciones y transformaciones}
+\providecommand{\CECHSubseriesLabel}{Historia política Tang}
+\providecommand{\CECHCuadernoNumber}{N.\textsuperscript{o} 01}
+\providecommand{\CECHTitle}{Título del cuaderno}
+\providecommand{\CECHSubtitle}{}
+\providecommand{\CECHAuthor}{Nombre del investigador}
+\providecommand{\CECHCitationAuthor}{Apellido, N.}
+\providecommand{\CECHAffiliation}{Universidad o institución de origen}
+\providecommand{\CECHAuthorEmail}{Correo del investigador}
+\providecommand{\CECHEditor}{Alex Eusebio Canahualpa Martinez}
+\providecommand{\CECHEditorDisplay}{Alex Canahualpa}
+\providecommand{\CECHEditorAffiliation}{Círculos de Estudios Chinos (CECH)}
+\providecommand{\CECHDocType}{Cuaderno de investigación histórica}
+\providecommand{\CECHDate}{Mes de AAAA}
+\providecommand{\CECHYear}{AAAA}
+\providecommand{\CECHVersion}{Versión 1}
+\providecommand{\CECHKeywords}{historia económica; China Tang; palabra clave 3}
+\providecommand{\CECHClassificationLabel}{Campo de estudio}
+\providecommand{\CECHClassification}{No especificada}
+\providecommand{\CECHTraditionLabel}{Ámbito histórico}
+\providecommand{\CECHTradition}{}
+\providecommand{\CECHPeriodLabel}{Cronología}
+\providecommand{\CECHPeriod}{}
+\providecommand{\CECHCorpusLabel}{Fuentes / corpus}
+\providecommand{\CECHCorpus}{}
+\providecommand{\CECHAbstract}{Escriba aquí el resumen.}
+\providecommand{\CECHWebsite}{https://confucio.pucp.edu.pe/nosotros/proyectos/circulos-de-estudios-chinos/}
+\providecommand{\CECHContactEmail}{contacto@example.org}
+\providecommand{\CECHLocation}{Lima, Perú}
+\providecommand{\CECHDisclaimer}{Las opiniones expresadas en este cuaderno pertenecen al autor y no representan necesariamente una posición institucional de CECH.}
+\providecommand{\CECHLogo}{assets/branding/logo_cech_original_mark_vector_jade.pdf}
+\providecommand{\CECHLogoIvory}{assets/branding/logo_cech_original_mark_vector_ivory.pdf}
+\providecommand{\CECHCoverMark}{assets/branding/logo_cech_original_mark_vector_cover.pdf}
+\providecommand{\CECHBackMark}{assets/branding/logo_cech_original_mark_vector_back.pdf}
+\providecommand{\CECHBodyMark}{assets/branding/logo_cech_original_mark_vector_body.pdf}
+\providecommand{\CECHAbstractMark}{assets/branding/logo_cech_original_mark_vector_abstract.pdf}
+
+% Cita sugerida autogenerada para evitar inconsistencias entre número, título y año.
+\newcommand{\CECHCitation}{%
+\CECHCitationAuthor\ (\CECHYear). \emph{\CECHTitle}. \CECHSeriesLabel\ (subserie \CECHSubseriesLabel), \CECHCuadernoNumber. \CECHInstitution.
+}
+
+% =============================================================================
+% CUERPO
+% =============================================================================
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.25em}
+\linespread{1.05}
+\setlist[itemize]{nosep,leftmargin=1.25em}
+\setlist[enumerate]{nosep,leftmargin=1.5em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=cechjade},
+  textfont=small,
+  skip=5pt
+}
+\newcommand{\cechfiguresource}[1]{%
+  \par\vspace{1mm}{\footnotesize\color{cechgray}\textit{Fuente:} #1\par}
+}
+
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{cechjade}}
+  {\thesection.}{0.5em}{}
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{cechjade}}
+  {\thesubsection.}{0.45em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.25em}
+\preto\section{\Needspace{14\baselineskip}}
+\preto\subsection{\Needspace{8\baselineskip}}
+
+% =============================================================================
+% ENCABEZADOS Y FONDO
+% =============================================================================
+\fancypagestyle{cechbody}{%
+  \fancyhf{}
+  \setlength{\headheight}{43pt}
+  \fancyhead[L]{\parbox[b]{0.52\headwidth}{\raggedright\color{cechjade}\sffamily\bfseries\fontsize{7.5}{8.6}\selectfont\CECHSeriesLabel\\[-0.5pt]{\color{cechgray}\mdseries\fontsize{6.8}{8}\selectfont\CECHSubseriesLabel}}}
+  \fancyhead[C]{\raisebox{-0.30\height}{\includegraphics[height=0.52cm]{\CECHLogo}}}
+  \fancyhead[R]{\parbox[b]{0.31\headwidth}{\raggedleft\color{cechgray}\small\sffamily\CECHAuthor}}
+  % La numeración se dibuja en la franja inferior mediante TikZ.
+  % Se evita que el pie de fancyhdr quede recortado o con poco contraste.
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\headrule}{%
+    \vspace{-1pt}%
+    \hbox to\headwidth{\color{cechsage}\leaders\hrule height 1.3pt\hfill}\vskip1.1pt%
+    \hbox to\headwidth{\color{cechjade}\leaders\hrule height 0.55pt\hfill}}
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\newcommand{\CECHBodyBackground}{%
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[cechjade] (current page.north west) rectangle ([yshift=-11pt]current page.north east);
+  \fill[cechsage] ([yshift=-11pt]current page.north west) rectangle ([yshift=-14pt]current page.north east);
+  % Franja inferior de 26 pt: borgoña gradacional y numeración legible.
+  \fill[cechjade] (current page.south west) rectangle ([yshift=26pt]current page.south east);
+  \fill[cechsage] ([yshift=26pt]current page.south west) rectangle ([yshift=29pt]current page.south east);
+  % El número ocupa el centro geométrico de la banda borgoña, en blanco marfil.
+  \node[anchor=center,inner sep=0pt,
+    font=\sffamily\bfseries\fontsize{11.5}{13}\selectfont,
+    text=cechivory] at ([yshift=13pt]current page.south) {\thepage};
+\end{tikzpicture}%
+}
+
+% =============================================================================
+% PORTADA
+% =============================================================================
+\newcommand{\makecechcover}{%
+  \hypersetup{pageanchor=false}
+  \ClearShipoutPictureBG
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[cechjade] (current page.south west) rectangle (current page.north east);
+      \fill[cechsage] (current page.south west) rectangle ([xshift=10mm]current page.north west);
+      \fill[cechivory] ([xshift=10mm]current page.south west) rectangle ([xshift=11.4mm]current page.north west);
+      % Emblema institucional original como marca de agua. Fondo granate 100% plano;
+      % el emblema es el unico elemento ornamental superpuesto.
+      \node[anchor=east,inner sep=0pt,opacity=0.13]
+        at ([xshift=32mm,yshift=-14mm]current page.east)
+        {\includegraphics[width=0.92\paperwidth]{\CECHCoverMark}};
+      \fill[cechsage] ([xshift=25mm,yshift=24mm]current page.south west) rectangle ([xshift=75mm,yshift=26mm]current page.south west);
+      \CECHDecorCover
+    \end{tikzpicture}%
+  }
+  \begin{titlepage}
+  \thispagestyle{empty}
+  \sffamily\color{cechivory}
+  \vspace*{8mm}
+  \hspace*{8mm}%
+  \begin{minipage}{0.88\textwidth}
+    {\fontsize{9.5}{12}\selectfont\bfseries\MakeUppercase{\CECHSeriesLabel}}\par
+    \vspace{0.8mm}
+    {\color{cechivory!82}\fontsize{8.8}{11}\selectfont\MakeUppercase{\CECHInstitution}}\par
+    \vspace{0.8mm}
+    {\color{cechsage}\fontsize{8.8}{11}\selectfont\itshape \CECHSeriesTagline}\par
+    \vspace{0.8mm}
+  \end{minipage}\par
+  \vspace*{31mm}
+  \hspace*{8mm}%
+  \begin{minipage}{0.78\textwidth}
+    {\color{cechsage}\bfseries\fontsize{8.5}{10}\selectfont\MakeUppercase{Subserie}\par}
+    \vspace{1.6mm}
+    {\color{cechivory}\bfseries\fontsize{15}{18}\selectfont\RaggedRight\CECHSubseriesLabel\par}
+    \vspace{2mm}
+    {\color{cechivory!73}\fontsize{8.5}{11}\selectfont Cuaderno \CECHCuadernoNumber\par}
+    \vspace{5mm}
+    {\color{cechsage}\rule{36mm}{1.2pt}\par}
+    \vspace{10mm}
+    {\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{30}{35}\selectfont\bfseries\raggedright \CECHTitle\par}
+    \ifstrempty{\CECHSubtitle}{}{%
+      \vspace{7mm}
+      {\color{cechsage}\fontsize{14}{18}\selectfont\RaggedRight \CECHSubtitle\par}%
+    }
+  \end{minipage}\par
+  \vfill
+  \hspace*{8mm}%
+  \begin{minipage}[b]{0.76\textwidth}
+    % Créditos separados: autoría externa y edición académica CECH.
+    {\color{cechsage}\bfseries\fontsize{8}{10}\selectfont AUTOR\par}
+    \vspace{1.4mm}
+    {\fontsize{12}{15}\selectfont\bfseries \CECHAuthor\par}
+    \vspace{1mm}
+    {\fontsize{9}{11}\selectfont\color{cechivory!82}\CECHAffiliation\par}
+    \vspace{6mm}
+    {\color{cechsage}\bfseries\fontsize{8}{10}\selectfont EDICI\'ON ACAD\'EMICA\par}
+    \vspace{1.4mm}
+    {\fontsize{11}{14}\selectfont\bfseries \CECHEditorDisplay\par}
+    \vspace{1mm}
+    {\fontsize{9}{11}\selectfont\color{cechivory!82}\CECHEditorAffiliation\par}
+    \vspace{9mm}
+    {\fontsize{8.7}{11}\selectfont\bfseries\MakeUppercase{\CECHDocType}}\par
+    \vspace{1.2mm}
+    {\small \CECHDate\enspace\textcolor{cechsage}{/}\enspace\CECHVersion}
+  \end{minipage}
+  \vspace*{20mm}
+  \end{titlepage}
+}
+
+% =============================================================================
+% FICHA ACADEMICA
+% =============================================================================
+\newcommand{\makecechabstractpage}{%
+  \ClearShipoutPictureBG
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[cechpaper] (current page.south west) rectangle (current page.north east);
+      \fill[cechjade] (current page.north west) rectangle ([yshift=-11pt]current page.north east);
+      \fill[cechsage] ([yshift=-11pt]current page.north west) rectangle ([yshift=-14pt]current page.north east);
+      \fill[cechjade] (current page.south west) rectangle ([yshift=11pt]current page.south east);
+      \fill[cechsage] ([yshift=11pt]current page.south west) rectangle ([yshift=14pt]current page.south east);
+    \end{tikzpicture}%
+  }
+  \thispagestyle{empty}
+  \sffamily
+  \vspace*{2mm}
+  \noindent
+  \begin{minipage}[c]{0.73\textwidth}
+    {\color{cechjade}\bfseries\small\MakeUppercase{\CECHSeriesLabel}}\par
+    {\color{cechgray}\scriptsize\itshape \CECHSeriesTagline}\par
+    \vspace{1.2mm}
+    {\color{cechjade}\scriptsize\bfseries Subserie: \CECHSubseriesLabel}\par
+    \vspace{2mm}
+    {\hyphenpenalty=10000\exhyphenpenalty=10000\color{cechdark}\LARGE\bfseries\RaggedRight \CECHTitle\par}
+    \vspace{1mm}
+    {\color{cechgray}\normalsize \CECHAuthor\par}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.18\textwidth}
+    \raggedleft\includegraphics[width=0.88\linewidth]{\CECHLogo}
+  \end{minipage}
+  \vspace{7mm}
+  \noindent{\color{cechsage}\rule{\textwidth}{1.2pt}}\\[-1.5mm]
+  \noindent{\color{cechjade}\rule{\textwidth}{0.5pt}}
+
+  \vspace{6mm}
+  \noindent{\color{cechjade}\large\bfseries Resumen}\par
+  \vspace{2.5mm}
+  \ifdefempty{\CECHAbstract}{}{% 
+    \noindent
+    \begin{tikzpicture}
+      \node[inner sep=0pt,outer sep=0pt,anchor=north west] (A) {%
+        \begin{minipage}{0.935\textwidth}
+        \rmfamily\small\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+        \justifying
+        \CECHAbstract
+        \end{minipage}%
+      };
+      \draw[cechjade,line width=2pt] ([xshift=-4mm]A.north west) -- ([xshift=-4mm]A.south west);
+    \end{tikzpicture}%
+  }
+
+  \vspace{5mm}
+  \noindent{\color{cechjade}\bfseries Palabras clave}\par
+  \vspace{1mm}
+  \noindent\rmfamily\small \CECHKeywords.
+
+  \ifstrempty{\CECHClassification}{}{%
+    \vspace{3mm}
+    \noindent{\color{cechjade}\bfseries \CECHClassificationLabel}\par
+    \vspace{1mm}
+    \noindent\rmfamily\small \CECHClassification.
+  }
+
+  \vspace{2.5mm}
+  {\renewcommand{\arraystretch}{1.12}%
+  \noindent\begin{tabularx}{\textwidth}{@{}%
+    >{\sffamily\scriptsize\bfseries\color{cechgray}\raggedright\arraybackslash}p{0.18\textwidth}%
+    @{\hspace{0.8em}}>{\rmfamily\scriptsize\color{cechdark}}Y%
+    @{\hspace{1.2em}}>{\sffamily\scriptsize\bfseries\color{cechgray}\raggedright\arraybackslash}p{0.08\textwidth}%
+    @{\hspace{0.8em}}>{\rmfamily\scriptsize\color{cechdark}}Y@{}}
+    \CECHTraditionLabel & \CECHTradition & \CECHPeriodLabel & \CECHPeriod \\
+    \CECHCorpusLabel & \multicolumn{3}{>{\rmfamily\scriptsize\color{cechdark}\raggedright\arraybackslash}p{0.76\textwidth}@{}}{\CECHCorpus} \\
+  \end{tabularx}%
+  }
+
+  \vspace{3mm}
+  \noindent{\color{cechjade}\large\bfseries Ficha de publicación}\par
+  \vspace{3mm}
+  {\setlength{\fboxsep}{8pt}%
+  \noindent\colorbox{cechbox}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \renewcommand{\arraystretch}{1.08}%
+      \setlength{\tabcolsep}{0pt}%
+      \begin{tabular}{@{}>{\sffamily\small\bfseries\color{cechgray}\raggedright\arraybackslash}m{0.285\linewidth}@{\hspace{1.25em}}>{\rmfamily\small\color{cechdark}\raggedright\arraybackslash}m{0.655\linewidth}@{}}
+        Serie & \CECHSeriesLabel \\
+        \addlinespace[1pt]
+        Subserie & \CECHSubseriesLabel \\
+        \addlinespace[1pt]
+        Número de cuaderno & \CECHCuadernoNumber \\
+        \addlinespace[1pt]
+        Tipo de documento & \CECHDocType \\
+        \addlinespace[1pt]
+        Fecha & \CECHDate \\
+        \addlinespace[1pt]
+        Versión & \CECHVersion \\
+        \addlinespace[1pt]
+        Autor & \CECHAuthor \\
+        \addlinespace[1pt]
+        Afiliación del autor & \CECHAffiliation \\
+        \addlinespace[1pt]
+        Correo del autor & \CECHAuthorEmail \\
+        \addlinespace[1pt]
+        Editor académico & \CECHEditor \\
+        \addlinespace[1pt]
+        Afiliación del editor & \CECHEditorAffiliation \\
+      \end{tabular}%
+    }%
+  }}
+
+  \vspace{1.5mm}
+  \noindent{\color{cechjade}\bfseries Cita sugerida}\par
+  \vspace{0.2mm}
+  \noindent\begin{minipage}{0.96\textwidth}\raggedright\rmfamily\scriptsize \CECHCitation\end{minipage}
+  \clearpage
+}
+
+% =============================================================================
+% INICIO DEL DOCUMENTO
+% =============================================================================
+\newcommand{\startcechdocument}{%
+  \hypersetup{pageanchor=true}
+  \ClearShipoutPictureBG
+  \AddToShipoutPictureBG{\CECHBodyBackground}
+  \pagestyle{cechbody}
+  \setcounter{page}{1}
+  \rmfamily
+}
+
+% =============================================================================
+% CONTRAPORTADA
+% =============================================================================
+\newcommand{\makecechbackcover}{%
+  \clearpage
+  \ClearShipoutPictureBG
+  \AddToShipoutPictureBG*{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[cechjade] (current page.south west) rectangle (current page.north east);
+      \fill[cechsage] ([xshift=-10mm]current page.south east) rectangle (current page.north east);
+      \fill[cechivory] ([xshift=-11.4mm]current page.south east) rectangle ([xshift=-10mm]current page.north east);
+      \fill[cechsage] ([xshift=-75mm,yshift=24mm]current page.south east) rectangle ([xshift=-25mm,yshift=26mm]current page.south east);
+      \CECHDecorBack
+    \end{tikzpicture}%
+  }
+  \thispagestyle{empty}
+  \sffamily\color{cechivory}
+  \vspace*{33mm}
+  \begin{center}
+    \includegraphics[width=0.20\textwidth]{\CECHLogoIvory}\\[10mm]
+    {\color{cechivory!98}\Large\bfseries \CECHInstitution}\\[2mm]
+    {\color{cechgoldlight}\large\bfseries \CECHSeriesLabel}\\[1mm]
+    {\color{cechivory!92}\small\itshape \CECHSeriesTagline}\\[6mm]
+    {\color{cechgoldlight}\scriptsize\bfseries\MakeUppercase{Subserie}}\\[1.5mm]
+    {\color{cechivory!100}\Large\bfseries \CECHSubseriesLabel}
+  \end{center}
+  \vfill
+  \hspace*{18mm}%
+  \begin{minipage}{0.68\textwidth}
+    {\color{cechgoldlight}\small\bfseries Cuaderno \CECHCuadernoNumber}\par
+    \vspace{7mm}
+    {\small\color{cechivory!96}\href{\CECHWebsite}{\CECHWebsite}}\par
+    \vspace{1.2mm}
+    {\small\color{cechivory!96} \CECHContactEmail}\par
+    \vspace{1.2mm}
+    {\small\color{cechivory!84}\CECHLocation}\par
+    \vspace{8mm}
+    {\scriptsize\color{cechivory!76}\RaggedRight\CECHDisclaimer\par}
+  \end{minipage}
+  \vspace*{19mm}
+}
+
+\AtBeginDocument{%
+  \renewcommand{\contentsname}{Contenidos}%
+  \hypersetup{
+    hidelinks,
+    pdfauthor={\CECHAuthor},
+    pdftitle={\CECHTitle},
+    pdfsubject={\CECHSeriesLabel / \CECHSubseriesLabel: \CECHDocType. Edición académica: \CECHEditor},
+    pdfkeywords={\CECHKeywords}
+  }
+}

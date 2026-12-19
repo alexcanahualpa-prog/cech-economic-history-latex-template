@@ -1,0 +1,32 @@
+% !TeX root = main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{styles/cech}
+\input{config}
+
+% Compatibilidad con pasajes breves en chino tradicional bajo PDFLaTeX.
+\ifPDFTeX
+  \usepackage{CJKutf8}
+\fi
+
+\emergencystretch=2em
+\Urlmuskip=0mu plus 1mu
+
+\begin{document}
+\makecechcover
+\makecechabstractpage
+\startcechdocument
+\sloppy
+
+\tableofcontents
+\clearpage
+
+\input{sections/01-introduccion}
+\input{sections/02-problema-y-fuentes}
+\input{sections/03-contexto-historico}
+\input{sections/04-analisis-historico-economico}
+\input{sections/05-conclusiones}
+\input{sections/06-referencias}
+
+\makecechbackcover
+\end{document}

@@ -1,0 +1,29 @@
+
+% TRAMA LEIWEN: motivo geométrico continuo en una banda de diez milímetros.
+\newcommand{\CECHDecorCover}{%
+\begin{scope}[shift={(current page.south west)}]
+  \foreach \y in {6,21,...,276}{%
+    \begin{scope}[shift={(0mm,\y mm)}]
+      \draw[cechjade,line width=.62pt,line join=miter]
+        (2.0mm,0.9mm)--(8.0mm,0.9mm)--(8.0mm,13.2mm)--(2.4mm,13.2mm)
+        --(2.4mm,4.5mm)--(6.1mm,4.5mm)--(6.1mm,9.8mm)--(4.4mm,9.8mm);
+    \end{scope}
+  }
+  % Remates de esquina: dos llaves pequeñas que equilibran la guarda.
+  \draw[cechsage,line width=.75pt]
+    (177mm,288mm)--(198mm,288mm)--(198mm,275mm)--(188mm,275mm)--(188mm,280mm)--(193mm,280mm);
+  \draw[cechsage,line width=.75pt]
+    (177mm,9mm)--(198mm,9mm)--(198mm,22mm)--(188mm,22mm)--(188mm,17mm)--(193mm,17mm);
+\end{scope}}
+\newcommand{\CECHDecorBack}{%
+\begin{scope}[shift={(current page.south west)}]
+  \foreach \y in {6,21,...,276}{%
+    \begin{scope}[shift={(200mm,\y mm)}]
+      \draw[cechjade,line width=.62pt,line join=miter]
+        (2mm,.9mm)--(8mm,.9mm)--(8mm,13.2mm)--(2.4mm,13.2mm)
+        --(2.4mm,4.5mm)--(6.1mm,4.5mm)--(6.1mm,9.8mm)--(4.4mm,9.8mm);
+    \end{scope}
+  }
+  \draw[cechsage,line width=.75pt] (12mm,288mm)--(34mm,288mm)--(34mm,279mm)--(24mm,279mm)--(24mm,283mm)--(29mm,283mm);
+  \draw[cechsage,line width=.75pt] (12mm,9mm)--(34mm,9mm)--(34mm,18mm)--(24mm,18mm)--(24mm,14mm)--(29mm,14mm);
+\end{scope}}
